@@ -20,3 +20,5 @@
 2. 在 `SourceCode/runtime/` 解压官方 Windows x64 Python 3.12.10 嵌入式发行包（`python-3.12.10-embed-amd64.zip`），保留发行包自带的许可证。确保 `python312._pth` 包含 `python312.zip` 和 `.` 两行。
 3. 在 `SourceCode/` 使用带 pip 的 Windows x64 CPython 3.12 环境执行 `python -m pip install --target runtime --only-binary=:all: Pillow==13.0.0`，安装打包所需的 Pillow 运行时。
 4. 执行 `python build_exe.py`，生成单文件 Windows x64 EXE。完整工程 ZIP 和 EXE 由 Release 单独分发。
+
+仓库全局维护文件的提交采用 `global-` 前缀，版本相关提交采用版本号前缀。

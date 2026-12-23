@@ -1,3 +1,4 @@
+# Repository-wide ignore rules
 # Reinstallable dependencies and generated build output
 node_modules/
 .vite/
