@@ -3,16 +3,16 @@
 
 ## 当前项目版本
 
-**v0.1.0**
+**v0.2.0**
 
-余白博客的完整源码位于 `SourceCode/`，独立网页为 `YuBai-v0.1.0.html`，玻璃配置为 `glass-config.json`。
+余白博客的完整源码位于 `SourceCode/`，独立网页为 `YuBai-v0.2.0.html`，玻璃配置为 `glass-config.json`。
 
 - [工程构建说明](SourceCode/README.md)
 - [使用说明](User-Guide.md)
 - [测试与验收记录](Test-Report.md)
 - [开发与版本管理规范](AGENTS.md)
 
-使用说明与验收记录采用英文文件名。仓库发布版本为 v0.1.0，历史文档及内部包版本标识保留其原始内容。
+仓库发布版本为 v0.2.0，数据库与备份格式仍为 2，玻璃配置格式仍为 1。
 
 ## 从 Git 仓库重建
 
