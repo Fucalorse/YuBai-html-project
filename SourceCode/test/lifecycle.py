@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(dir=app.parent) as folder:
         a=http.urlopen(http.Request(url+'/api/live',headers={'Sec-Fetch-Site':'same-origin'}))
         assert send('manage',{})['minutes']==1
         folder=Path(folder)
-        dest=folder/'backups'
+        dest=folder/'backup'
         for i in range(68):
             if list(dest.glob('*定时*.zip')):break
             time.sleep(1)

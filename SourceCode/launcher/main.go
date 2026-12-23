@@ -45,6 +45,11 @@ func run(args []string) error {
 
 	cmd := exec.Command(filepath.Join(work, "runtime", "python.exe"),
 		append([]string{"-B", "-X", "utf8", "server.py"}, args...)...)
+	exe, err := os.Executable()
+	if err != nil {
+		return err
+	}
+	cmd.Env = append(os.Environ(), "YUBAI_EXE="+exe)
 	cmd.Dir = work
 	cmd.SysProcAttr = &syscall.SysProcAttr{CreationFlags: 0x08000000} // CREATE_NO_WINDOW
 	var stderr bytes.Buffer

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Modal } from './Controls';
 import { api, save } from '../local';
 
+const size=n=>n==null?'未知':n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KiB':(n/1048576).toFixed(2)+' MiB';
 const names={posts:'文章',moments:'动态',projects:'项目',gallery:'相册',links:'书签',friends:'友链'};
 const counts=items=>Object.entries(names).map(([k,n])=>n+' '+items[k]).join(' · ');
 
@@ -19,7 +20,10 @@ export default function Manager({close,edit}) {
       if(result===false)return;
       set(await api('manage',{}));
       note(result||'');
-    } catch(e){note(e.message)}
+    } catch(e){
+      note(e.message);
+      if(info)set(await api('manage',{}).catch(()=>info));
+    }
     finally{wait(false)}
   }
   useEffect(()=>{run(()=>null)},[]);
@@ -44,20 +48,26 @@ export default function Manager({close,edit}) {
       <button key={t} className={tab===t?'action':''} onClick={()=>{select(t);note('')}}>{t}</button>)}</div>
     {info && <fieldset disabled={busy}>
       {tab==='备份'&&<>
-        <section><small>当前数据目录</small>{info.root}</section>
-        <section><small>备份保存位置　{info.free==null?'目录不可用':'剩余 '+info.free+' GB'}</small>{info.dest}
-          <div className="row wrap"><button onClick={()=>run(()=>api('choose',{}))}>选择文件夹</button>
-          <button onClick={()=>run(()=>api('open',{}))}>打开备份文件夹</button></div></section>
+        <section>
+          <small>数据目录 · 数据库与图片 {size(info.dataBytes)}</small>
+          <span>{info.root}</span>
+          <small>备份目录 · backup　{info.free==null?'目录不可用':info.history.length+' 份 · '+size(info.backupBytes)+' · 剩余 '+info.free+' GiB'}</small>
+          <div className="row wrap">
+            <button onClick={()=>run(()=>api('open-data',{}))}>打开数据文件夹</button>
+            <button title={info.dest} onClick={()=>run(()=>api('open',{}))}>打开备份文件夹</button>
+            <button onClick={()=>confirm('选择新的空文件夹。备份并校验后切换，后续备份写入新目录下的 backup。原数据和历史备份会保留。继续？')&&run(()=>api('move',{}))}>更改位置并迁移</button>
+          </div>
+        </section>
         <form className="row wrap" onSubmit={e=>{e.preventDefault();run(()=>api('interval',{minutes:Number(e.target.minutes.value)}))}}>
           每 <input name="minutes" type="number" defaultValue={info.minutes} min="1" required/> 分钟
           <button>保存间隔</button>
           <button type="button" className="action" onClick={()=>run(()=>api('backup',{}))}>{info.error?'重试备份':'立即备份'}</button>
         </form>
-        <small>上次成功　{info.when?.replace('T',' ')||'尚无备份'}<br/>{info.last}</small>
+        <small>上次成功　{info.when?.replace('T',' ')||'尚无备份'}<br/>{info.elsewhere&&'原路径（其他目录） · '}{info.last}</small>
         {info.error&&<strong>{info.error}</strong>}
         <details><summary>当前目录的备份文件 · {info.history.length}</summary>
           {info.history.map(n=><p key={n}>{n}</p>)}</details>
-        <small>关闭最后一个页面会另存一份整站备份。所有备份永久保留，包含私人草稿和回收站。</small>
+        <small>关闭最后一个页面会另存一份整站备份。所有备份永久保留，包含私人草稿和回收站。 · v0.2.0</small>
       </>}
       {tab==='草稿'&&(!info.drafts.length?'暂无草稿':info.drafts.map(d=>
         <section key={d.id}><small>{d.time.replace('T',' ')}</small>{d.form.title||'未命名草稿'}

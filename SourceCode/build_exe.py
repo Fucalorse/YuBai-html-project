@@ -15,7 +15,7 @@ with ZipFile(payload, 'w', ZIP_DEFLATED) as package:
             package.write(path,path.relative_to(root))
 try:
     subprocess.run(['go','build','-trimpath','-ldflags=-H=windowsgui',
-                    '-o',str(root/'余白博客.exe'),'main.go'],
+                    '-o',str(root/'YuBai-v0.2.0.exe'),'main.go'],
                    cwd=folder,check=True,env=dict(os.environ,GOOS='windows',GOARCH='amd64',CGO_ENABLED='0'))
 finally:
     payload.unlink()

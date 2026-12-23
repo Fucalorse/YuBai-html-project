@@ -3,7 +3,7 @@ import { local,blog,resume,save,changes,track,saveLook,updateSection } from "./l
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AnimatePresence, LayoutGroup, MotionConfig, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { loadArticles, savePosts, saveSite } from "./articles";
-import { Look, useLook, loadConfig, configKey, material } from "./settings";
+import { Look, useLook, defaults, loadConfig, configKey, material } from "./settings";
 import { Appearance, Materials, Inspector } from "./components/Controls";
 import { Links, Library, ReadingTools, Search, Subtitle, getView, visiblePosts, articleUrl, urlFor } from "./components/Library";
 import ArticleEditor from "./components/ArticleEditor";
@@ -357,7 +357,10 @@ function useMedia(query) {
 }
 
 export default function App({ initialSite }) {
-  const [config, change] = useState(()=>blog?.config||loadConfig());
+  const [config, change] = useState(()=>{
+    const saved = blog?.config || loadConfig();
+    return { ...saved, settings: { ...defaults, ...saved.settings } };
+  });
   const [configError, configWarning] = useState("");
   const [site, setSite] = useState(initialSite);
   const [view, setView] = useState(getView);

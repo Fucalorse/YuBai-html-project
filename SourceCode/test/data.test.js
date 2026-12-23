@@ -94,3 +94,14 @@ test("旧版本机文章可直接编辑，删除后不再载入", async () => {
     delete globalThis.localStorage;
   }
 });
+
+test("旧外观补齐按钮留白，两个方向分别校验", () => {
+  const old = JSON.stringify({ version: 1, settings: { padding: 37 }, overrides: {} });
+  const config = parseConfig(old);
+  assert.equal(config.settings.buttonX, 18);
+  assert.equal(config.settings.buttonY, 11);
+  assert.equal(config.settings.padding, 37);
+  for (const settings of [{ buttonX: -1 }, { buttonY: 1000 }]) {
+    assert.throws(() => parseConfig(JSON.stringify({ ...config, settings })));
+  }
+});

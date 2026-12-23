@@ -16,6 +16,8 @@ export const defaults = {
   columns: 48,
   gap: 20,
   padding: 28,
+  buttonX: 18,
+  buttonY: 11,
   font: 16,
   weight: 400,
   tracking: 0.4,
@@ -82,6 +84,8 @@ export const groups = {
     columns: ["两栏间距", 0, 180],
     gap: ["卡片间距", 0, 64],
     padding: ["卡片内边距", 0, 64],
+    buttonX: ["按钮左右间距", 8, 40],
+    buttonY: ["按钮上下间距", 5, 24],
   },
   玻璃: {
     alpha: ["底色不透明度", 0, 100, "%"],

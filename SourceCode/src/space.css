@@ -757,7 +757,16 @@ summary {
 }
 .appearance .row.action {
   margin-top: 10px;
+  padding: var(--button-y) var(--button-x);
+  max-width: 100%;
+  border-radius: 100px;
   justify-content: center;
+  flex-wrap: wrap;
+  row-gap: 4px;
+}
+.appearance .row.action small {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .segment,
 .tabstrip {
@@ -1184,13 +1193,14 @@ summary {
 }
 
 .manager.popup { width:min(620px,94vw); }
+.manager header button { padding:0; }
 .manager .popbody { overflow-wrap:anywhere; font-size:14px; line-height:1.6; }
 .manager fieldset,.manager section { display:grid; min-width:0; border:none; padding:0; gap:14px; }
 .manager section { border-radius:18px; background:rgba(153,198,221,.17); padding:15px 18px; gap:6px; }
 .manager .row { gap:10px; }
 .manager small { opacity:.8; font-size:13px; }
-.manager button:not(.action),.manager summary { cursor:pointer; color:inherit; padding:7px 10px; border-radius:14px; }
-.manager button:not(.action):hover,.manager summary:hover { background:#a6cbe044; }
+.manager button:not(.action,header button),.manager summary { cursor:pointer; color:inherit; padding:7px 10px; border-radius:14px; }
+.manager button:not(.action,header button):hover,.manager summary:hover { background:#a6cbe044; }
 .manager input[type=number] { width:80px; padding:8px; border-radius:12px; }
 .manager section>button { justify-self:start; }
 .manager strong { font-size:13px; }

@@ -34,6 +34,7 @@ export function Materials() {
       {`:root {
     --accent:${s.accent}; --max:${s.width}px; --side:${s.sidebar}px; --margin:${s.margin}px;
     --columns:${s.columns}px; --gap:${s.gap}px; --pad:${s.padding}px; --title:${s.headline}px;
+    --button-x:${s.buttonX}px; --button-y:${s.buttonY}px;
     --font:${s.font}px; --weight:${s.weight}; --tracking:${s.tracking}px; --leading:${s.leading};
     --ink:${dark ? "#eaf7ff" : s.text}; --duration:${s.duration}ms;
     --photo:${filter}; --shade:${s.shade / 100};
