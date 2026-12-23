@@ -4,7 +4,7 @@
 
 - 余白博客使用 `SourceCode/` 保存原始工程源码。React 前端位于 `src/`，静态资源位于 `public/`，本机服务与存储分别由 `server.py`、`storage.py` 负责，Go 启动器位于 `launcher/`。
 - 保留既有目录结构、功能、视觉设计和本地数据兼容性。按需求修改源码，并同步维护使用说明、测试与验收记录及必要构建文件。
-- 构建前按 `SourceCode/README.md` 安装依赖，执行 `npm ci` 和 `npm run build`。Windows EXE 按该说明准备运行时后由 `build_exe.py` 构建。测试参考 `Test-Report.md`，如实记录验证范围与结果。
+- 构建前按 `SourceCode/README.md` 安装依赖，执行 `npm ci` 和 `npm run build`。Windows EXE 按该说明准备运行时后由 `build_exe.py` 构建。测试参考 `测试与验收记录.md`，如实记录验证范围与结果。
 
 ## Git 与版本管理
 
