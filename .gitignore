@@ -1,0 +1,40 @@
+# Reinstallable dependencies and generated build output
+node_modules/
+.vite/
+/SourceCode/dist/
+/SourceCode/runtime/
+/SourceCode/launcher/app.zip
+/build/
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.venv/
+venv/
+
+# Release assets and standalone binaries
+*.exe
+*.zip
+*.dll
+*.pdb
+
+# Machine-local state, credentials and user data
+*.local
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+location.txt
+/SourceCode/data/
+/SourceCode/backups/
+/SourceCode/uploads/
+.DS_Store
+Thumbs.db
