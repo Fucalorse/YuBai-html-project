@@ -8,8 +8,8 @@
 余白博客的完整源码位于 `SourceCode/`，独立网页为 `YuBai-v0.2.0.html`，玻璃配置为 `glass-config.json`。
 
 - [工程构建说明](SourceCode/README.md)
-- [使用说明](使用说明.md)
-- [测试与验收记录](测试与验收记录.md)
+- [使用说明](User-Guide.md)
+- [测试与验收记录](Test-Report.md)
 - [开发与版本管理规范](AGENTS.md)
 
 仓库发布版本为 v0.2.0，数据库与备份格式仍为 2，玻璃配置格式仍为 1。
